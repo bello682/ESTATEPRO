@@ -81,6 +81,45 @@ export default function PropertyGrid() {
 					</button>
 				</div>
 
+				{/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+					{portfolios.map((item) => (
+						<motion.div
+							key={item.id}
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true }}
+							className="group relative overflow-hidden bg-[#001233]"
+						> */}
+				{/* Image with Dark Overlay */}
+				{/* <div className="relative h-[450px] w-full overflow-hidden">
+								<img
+									src={item.image}
+									alt={item.title}
+									className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-50"
+								/> */}
+
+				{/* Top Label */}
+				{/* <div className="absolute top-6 left-6 border border-white/30 backdrop-blur-md px-4 py-1 text-white text-[10px] font-bold tracking-widest uppercase">
+									{item.category}
+								</div> */}
+
+				{/* Content Overlay */}
+				{/* <div className="absolute inset-0 flex flex-col justify-end p-8 translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
+									<div className="mb-4 transform -translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+										{item.icon}
+									</div>
+									<h3 className="text-white text-2xl font-bold mb-3">
+										{item.title}
+									</h3>
+									<p className="text-white/70 text-sm leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+										{item.description}
+									</p>
+									<div className="h-1 w-12 bg-[#D4AF37] group-hover:w-full transition-all duration-500" />
+								</div>
+							</div>
+						</motion.div>
+					))}
+				</div>  */}
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 					{portfolios.map((item) => (
 						<motion.div
@@ -95,26 +134,34 @@ export default function PropertyGrid() {
 								<img
 									src={item.image}
 									alt={item.title}
-									className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-50"
+									// Added 'md:group-hover' so scaling only happens on desktop
+									className="w-full h-full object-cover transition-transform duration-700 md:group-hover:scale-110 opacity-70 md:group-hover:opacity-50"
 								/>
 
 								{/* Top Label */}
-								<div className="absolute top-6 left-6 border border-white/30 backdrop-blur-md px-4 py-1 text-white text-[10px] font-bold tracking-widest uppercase">
+								<div className="absolute top-6 left-6 border border-white/30 backdrop-blur-md px-4 py-1 text-white text-[10px] font-bold tracking-widest uppercase z-10">
 									{item.category}
 								</div>
 
 								{/* Content Overlay */}
-								<div className="absolute inset-0 flex flex-col justify-end p-8 translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
-									<div className="mb-4 transform -translate-y-4 group-hover:translate-y-0 transition-transform duration-500 opacity-0 group-hover:opacity-100">
+								{/* FIX: Removed 'translate-y-8' by default for mobile, added 'md:' prefix so transition only hides it on desktop */}
+								<div className="absolute inset-0 flex flex-col justify-end p-8 transition-transform duration-500 md:translate-y-8 md:group-hover:translate-y-0">
+									{/* Icon - Made visible on mobile by default using opacity-100 md:opacity-0 */}
+									<div className="mb-4 transform transition-transform duration-500 opacity-100 md:opacity-0 md:-translate-y-4 md:group-hover:translate-y-0 md:group-hover:opacity-100">
 										{item.icon}
 									</div>
+
 									<h3 className="text-white text-2xl font-bold mb-3">
 										{item.title}
 									</h3>
-									<p className="text-white/70 text-sm leading-relaxed mb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+
+									{/* Description - Made visible on mobile by default */}
+									<p className="text-white/70 text-sm leading-relaxed mb-6 transition-opacity duration-500 opacity-100 md:opacity-0 md:group-hover:opacity-100">
 										{item.description}
 									</p>
-									<div className="h-1 w-12 bg-[#D4AF37] group-hover:w-full transition-all duration-500" />
+
+									{/* Progress Bar - Full width on mobile, animated on desktop */}
+									<div className="h-1 bg-[#D4AF37] w-full md:w-12 md:group-hover:w-full transition-all duration-500" />
 								</div>
 							</div>
 						</motion.div>
