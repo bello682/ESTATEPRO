@@ -42,6 +42,19 @@ export default function Navbar() {
 		window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
 	};
 
+
+	// 1. Define this function inside your Navbar component
+const closeMenuAndNavigate = (e: React.MouseEvent, link: { name: string, href: string }) => {
+    // Handle the Contact Modal logic first
+    handleContactClick(e, link.name);
+
+    // Close the mobile menu for EVERY link click
+    setIsMobileMenuOpen(false);
+
+    // Optional: If you aren't using a global smooth-scroll CSS, 
+    // you can add window.scrollTo logic here for the href.
+};
+
 	return (
 		<nav
 			className={`fixed w-full z-50 transition-all duration-500 ${
@@ -97,7 +110,10 @@ export default function Navbar() {
 							<a
 								key={link.name}
 								href={link.href}
-								onClick={(e) => handleContactClick(e, link.name)}
+								onClick={(e) =>
+									// handleContactClick(e, link.name)
+									closeMenuAndNavigate(e, link)
+								}
 								className="text-white text-lg font-medium border-b border-white/5 pb-2"
 							>
 								{link.name}
